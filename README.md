@@ -1,38 +1,59 @@
 # ZPDF Releases
 
-**ZPDF — The 100% Offline Acrobat-Killer Document, Book & Manga Studio** *(30+ File Formats · Windows · macOS · Linux · Android)*
+**A 100% offline document, book, and manga studio for Windows, macOS, Linux, and Android.**
 
-Official builds and installers for **Windows**, **macOS**, **Linux**, and the **ZPDF Android App** (100% offline PDF studio + zero-typing Desktop LAN companion). Read, edit, fill & sign, permanently redact, OCR, translate books & manga, organize pages, scan documents, run press-room CMYK preflight, measure CAD blueprints, and chat with documents using your own local AI — with **zero telemetry, zero cloud uploads, and zero subscriptions**.
+Official installers and builds for ZPDF — read, edit, fill & sign, permanently redact, OCR, translate books & manga, scan documents, measure CAD blueprints, and chat with your library using local AI, with **zero telemetry, zero cloud uploads, and zero subscriptions**.
 
-## Latest Release Downloads
+---
 
-Download the latest version from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page (currently **`v2.7.0`**):
+## Latest Release (`v2.7.0`)
+
+Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-2.7.0-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-windows-standalone.zip) (no Python needed) | [`ZPDF-2.7.0-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-windows.zip) (source installer) | Unzip and run `ZPDF.exe` (or `Install ZPDF.cmd` for the source installer). |
-| **macOS (Apple Silicon / Intel)** | [`ZPDF-2.7.0-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-macos.dmg) | [`ZPDF-2.7.0-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-macos.zip) | Open `.dmg`, drag **ZPDF.app** to Applications. Since the app is unsigned, if Gatekeeper warns on first launch, run:<br>`xattr -cr /Applications/ZPDF.app` |
-| **Linux (x86_64)** | [`zpdf_2.7.0_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/zpdf_2.7.0_amd64.deb) (Debian / Ubuntu) | [`ZPDF-2.7.0-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-linux.zip) (portable archive) | Debian/Ubuntu: `sudo apt install ./zpdf_2.7.0_amd64.deb`<br>Portable: unzip and run `./ZPDF`. |
-| **Android (Offline Studio + Hybrid Neural Scanner)** | [`ZPDF-2.7.0-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-android.apk) (R8-optimized direct APK) | — | Works **100% standalone offline** (no PC needed). Includes **Hybrid Neural Document Scanner** (on-device ML Kit AI shadow/finger removal + zero-GMS CameraX fallback with 2.5× magnifier crop) + zero-typing Desktop Wi-Fi Companion (`zpdf gui --lan`). |
+| **Windows (x64)** | [`ZPDF-2.7.0-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-windows-standalone.zip) | [`ZPDF-2.7.0-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-2.7.0-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-macos.dmg) | [`ZPDF-2.7.0-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_2.7.0_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/zpdf_2.7.0_amd64.deb) | [`ZPDF-2.7.0-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_2.7.0_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-2.7.0-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.7.0/ZPDF-2.7.0-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline and pairs with ZPDF Desktop over local Wi-Fi. |
 
-Every download includes a matching `.sha256` checksum file on the release page.
+---
 
-## Why ZPDF?
+## Highlights
 
-- **100% Local & Private:** Zero telemetry, no accounts, no cloud uploads. Includes **true permanent redaction** (content-stream removal + post-write verification), AES-256 & certificate encryption, Digital ID signing (`pyHanko`), and tamper-evident audit logs.
-- **Universal 30+ File Format Engine & 600 DPI Turbo C++ Reader:** Open and process **PDF**, **`.epub`** (with clickable chapter bookmarks), **`.cbz`/`.cbr`** comics/manga, **Office** (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`), **Web/Text/Code** (`.md`, `.html`, `.txt`, `.csv`, `.json`), **Images** (`.png`, `.jpg`, `.webp`, `.tiff`, `.bmp`, `.gif`, `.heic`, `.svg`), and **CAD** (`.dxf`, `.dwg`) across every ZPDF tool. Features a **PyMuPDF C++ Turbo Mode** with **600 DPI viewport tiling** for giant blueprints, **Visual Cover-Art Bookshelf**, **True RTL Manga Spreads**, 4 reading themes (Light, Smart Night, Warm Sepia, E-Ink), split view + revision overlay, Workspace Sessions, direct text editing, fillable forms, and annotations.
-- **ZPDF Android App — Offline PDF Studio, Hybrid Neural Document Scanner & Zero-Typing Desktop Companion:**
-  - **Hybrid Neural + Zero-GMS Document Scanner:** Primary **Google ML Kit On-Device Neural Scanner** (AI page segmentation on any surface, Auto-Snap, shadow/stain/finger removal, multi-page PDF) with automatic seamless fallback to our built-in **CameraX Zero-GMS Scanner** (pixel-accurate `FILL_CENTER` edge mapping, BFS blob isolation, local illumination-normalization shadow removal, Tap-to-Focus, and a floating 2.5× Corner Magnifier Loupe).
-  - **Native Material 3 Bookshelf & Pro Offline Reader:** Open **PDF, EPUB, DOCX, CBZ, Images, and Markdown/Text** 100% offline with continuous vertical scroll, Page Flip, and Manga RTL modes; Light / Sepia / Night / AMOLED themes; Auto-Crop margins; `3840px` high-DPI pinch-to-zoom; offline Full-Text Search with highlighted snippets; nested Table of Contents; Password-Protected PDF unlock; and selectable Copyable Page Text.
-  - **100% Offline AcroForm Filling, Saved Signatures, Page Organizer & Power Tools:** Interactive **AcroForm Filling & Flattening**, **Saved Reusable Signatures Library**, permanent vector **Ink / Highlighter / Signature** + typed **Text / Date / Initials Stamps**, **Offline Page Organizer** (reorder, rotate 90°, delete pages & save PDF), **Offline Read Out Loud** (native Android TTS with speed control & auto-page-turn), **Compress / Shrink PDF**, **AES-256 Password-Protect PDF**, **Photos to PDF**, **Merge PDFs**, and **Split / Extract Pages**.
-  - **Zero-Typing Desktop ↔ Android LAN Companion Hub:** Automatic Wi-Fi discovery (UDP port `48765`, never broadcasts auth tokens), `zpdf://pair` QR deep-link pairing, **Two-Way Reading Position & Favorite Sync**, **Pull Open Desktop Tabs** directly onto your phone for offline reading, and **1-Tap Send to Desktop** from Home, Bookshelf, or the Reader.
-  - **R8-Optimized & In-App Updates:** R8-shrunk APK for faster startup and smaller downloads, privacy-safe GitHub Releases update checker, default reader preferences, and one-tap storage cache management.
-- **Offline Manga & Book Translation Studio:** Powered by commercial-safe Apache-2.0 MADLAD-400, OPUS-MT, or your local LLM — featuring the pure-ONNX **Manga AI Pack** (RT-DETR v2 bubble detector, Japanese `manga-ocr`, LaMa-Manga neural inpainting), **Live Manga Lens (`Shift+T`)** with hold-`Space` peek and an **Interactive Bubble Editor**, scanlation-grade stroked SFX, vertical CJK (*tategaki*) with furigana stripping, and live bilingual reading.
-- **Built-in PP-OCRv6, Vision-LLM & Local AI Assistant:** Shipped **PP-OCRv6 Medium** ONNX engine (50 languages), in-place **Check OCR** typo editor, optional **Vision-LLM OCR & visual translation** (Ollama, LM Studio, or BYOK), *Ask this PDF* / *Ask Your Bookshelf* RAG with clickable citations, Smart Redline contract diff, Study Mode (Anki flashcards), Obsidian/Notion Knowledge Bundles, and Batch Receipt/Invoice Excel extraction.
-- **Zero-Cloud Neural Read-Aloud & Audiobook Export:** Floating in-Reader **Read-Aloud Player** with **Kokoro-82M ONNX** neural voices (with native OS TTS fallback) plus offline **`.wav` Audiobook Export**.
-- **Press-Room CMYK Preflight, CAD & Automation:** Pure-Python PDF/X-1a & PDF/X-4 audits, C/M/Y/K plate separation, TAC heatmap, native PDF ↔ DXF, calibrated blueprint takeoff, LTR/RTL booklet imposition, PDF/A & PDF/UA accessibility, multi-step Recipes, Watch Folders, Smart Auto-Filing, and Local Semantic Folder Search.
+### Universal 30+ Format Reader & Visual Bookshelf
+Open and work across **PDF**, **EPUB**, **CBZ / CBR**, **Office** (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`), **Web / Text / Code**, **Images**, and **CAD** (`.dxf`, `.dwg`). Features a **PyMuPDF C++ Turbo Mode** with 600 DPI viewport tiling for giant blueprints, a cover-art **Bookshelf** with Continue Reading progress, Favorites, tags, **SQLite FTS5** library search, instant trigram document search, true **RTL manga spreads**, 4 reading themes (Light, Smart Night, Warm Sepia, E-Ink), split view, and Workspace Sessions.
+
+### True Editing, Forms, Digital Signing & Permanent Redaction
+Edit text and reflow paragraphs directly on the page while preserving fonts and layout. Auto-detect and fill interactive **AcroForms**, annotate with vector markups and custom stamps, sign with `.pfx`/`.p12` Digital IDs (`pyHanko`), encrypt with AES-256, and apply **true permanent redaction** that strips underlying PDF content streams and verifies nothing redacted remains.
+
+### Standalone Android App & Multi-PC Wi-Fi Companion
+- **Hybrid Neural Scanner:** On-device **Google ML Kit Document Scanner** (AI edge detection, Auto-Snap, shadow & finger removal) with automatic zero-GMS **CameraX fallback** and a 2.5× corner magnifier.
+- **100% Offline Mobile Studio:** Material 3 Bookshelf & Reader (Light / Sepia / Night / AMOLED, Auto-Crop, Full-Text Search, nested TOC), offline AcroForm filling & saved signatures, on-device ML Kit OCR, permanent redaction, watermarks, page organizer, compress/protect/merge/split, and Read Out Loud.
+- **QR Multi-PC Sync:** Scan your Desktop's QR code in-app (or auto-discover on Wi-Fi) to pair **unlimited computers**, switch active PCs in one tap, sync reading progress two-way, pull open tabs or Bookshelf books offline, and auto-beam phone scans straight into a live Desktop tab.
+
+### Offline OCR, Manga & Book Translation, Local AI & Neural Audio
+- **Built-in PP-OCRv6** (50 languages, auto-straighten, in-place *Check OCR* typo editor) with optional Tesseract/OCRmyPDF.
+- **Manga & Book Translation Studio:** Offline Apache-2.0 **MADLAD-400**, **OPUS-MT**, or local LLMs, plus the pure-ONNX **Manga AI Pack** (RT-DETR v2 bubble detector, Japanese `manga-ocr`, LaMa-Manga inpainting) and **Live Manga Lens (`Shift+T`)**.
+- **Local AI & Study Tools:** Optional Ollama / LM Studio / BYOK for *Ask this PDF* & *Ask Your Bookshelf* RAG with clickable citations, Vision-LLM OCR, Smart Redline contract diffs, Anki flashcards, Obsidian/Notion Knowledge Bundles, and Receipt → Excel extraction.
+- **Neural Read-Aloud:** Floating player with **Kokoro-82M ONNX** voices (with automatic OS TTS fallback) and offline `.wav` audiobook export.
+
+### Press-Room Preflight, CAD Blueprints & Automation
+Pure-Python PDF/X-1a & PDF/X-4 CMYK preflight, C/M/Y/K plate separation, TAC ink heatmap, native **PDF ↔ DXF**, calibrated vector-snapping blueprint takeoff, booklet imposition, PDF/A & PDF/UA accessibility, multi-step **Recipes**, and background **Watch Folders**.
+
+---
+
+## Privacy, Security & Verification
+
+- **Zero Telemetry & Local-First:** Your files never leave your device unless you explicitly opt in to local Wi-Fi Companion mode (`--lan`) or configure your own external LLM endpoint.
+- **Audited Security Boundaries:** Loopback-only privilege separation on Desktop admin routes in LAN mode, strict `Host` + port binding, rate-limited private-LAN UDP discovery, strict CSP + `X-Frame-Options: DENY` on local WebViews, origin-pinned Android WebViews, and private-LAN-only QR pairing with explicit confirmation dialogs.
+- **Cryptographically Verified Updates:** Both Desktop and Android updaters enforce HTTPS + a strict GitHub host allowlist on all redirects and verify SHA-256 checksums before installing.
 
 ## Updating
 
-- **Desktop (Windows, macOS, Linux):** Open **Settings → Updates** (or click the **Update** button in the app) to update automatically, verified against each release's SHA-256 checksum.
-- **Android:** Open **Settings** (gear icon in the Home header) → **Check for Updates** (or tap the **Update Available** banner) to download the latest APK directly from GitHub Releases.
+- **Desktop (Windows, macOS, Linux):** Open **Settings → Updates** (or click **Update** on the rail) for automatic SHA-256-verified updates.
+- **Android:** Open **Settings → Check for Updates** (or tap the **Update Available** banner) to download, SHA-256-verify, and install the latest APK in-app.
+
+## Source & Licence
+
+Source code, threat model (`SECURITY.md`), and full documentation live in [**Tempura-446/PDF-Manager**](https://github.com/Tempura-446/PDF-Manager). Licensed under the [PolyForm Internal Use License 1.0.0](https://polyformproject.org/licenses/internal-use/1.0.0) with a personal-use permission.
