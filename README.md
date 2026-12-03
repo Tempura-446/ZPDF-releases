@@ -6,16 +6,16 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v2.9.2`)
+## Latest Release (`v2.9.3`)
 
 Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-2.9.2-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-windows-standalone.zip) | [`ZPDF-2.9.2-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-2.9.2-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-macos.dmg) | [`ZPDF-2.9.2-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_2.9.2_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/zpdf_2.9.2_amd64.deb) | [`ZPDF-2.9.2-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_2.9.2_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-2.9.2-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.2/ZPDF-2.9.2-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-2.9.3-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-windows-standalone.zip) | [`ZPDF-2.9.3-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-2.9.3-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-macos.dmg) | [`ZPDF-2.9.3-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_2.9.3_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/zpdf_2.9.3_amd64.deb) | [`ZPDF-2.9.3-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_2.9.3_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-2.9.3-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.3/ZPDF-2.9.3-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
