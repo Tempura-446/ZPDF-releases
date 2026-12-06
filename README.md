@@ -6,30 +6,30 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v2.9.7`)
+## Latest Release (`v3.0.0`)
 
 Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-2.9.7-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-windows-standalone.zip) | [`ZPDF-2.9.7-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-2.9.7-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-macos.dmg) | [`ZPDF-2.9.7-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_2.9.7_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/zpdf_2.9.7_amd64.deb) | [`ZPDF-2.9.7-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_2.9.7_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-2.9.7-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v2.9.7/ZPDF-2.9.7-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-3.0.0-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-windows-standalone.zip) | [`ZPDF-3.0.0-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-3.0.0-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-macos.dmg) | [`ZPDF-3.0.0-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_3.0.0_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/zpdf_3.0.0_amd64.deb) | [`ZPDF-3.0.0-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.0.0_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-3.0.0-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.0.0/ZPDF-3.0.0-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
 ## Highlights
 
 ### Universal 30+ Format Reader & Visual Bookshelf
-Open and work across **PDF**, **EPUB**, **CBZ / CBR**, **Office** (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`), **Web / Text / Code**, **Images**, and **CAD** (`.dxf`, `.dwg`). Features a **PyMuPDF C++ Turbo Mode** with 600 DPI viewport tiling for giant blueprints, a cover-art **Bookshelf** with Continue Reading progress, Favorites, tags, **SQLite FTS5** library search, instant trigram document search, true **RTL manga spreads**, 4 reading themes (Light, Smart Night, Warm Sepia, E-Ink), split view, and Workspace Sessions.
+Open and work across **PDF**, **EPUB**, **CBZ / CBR**, **Office** (`.docx`, `.xlsx`, `.pptx`, `.odt`, `.rtf`), **Web / Text / Code**, **Images**, and **CAD** (`.dxf`, `.dwg`). Features a **PDFium C++ Turbo Native Render** mode for giant PDFs and blueprints, a lazy-loaded cover-art **Bookshelf** with Continue Reading progress, Favorites, tags, **SQLite WAL FTS5** library search, instant trigram document search, true **RTL manga spreads**, 4 reading themes (Light, Smart Night, Warm Sepia, E-Ink), split view, 1-Click Print (`Ctrl+P`), and Workspace Sessions.
 
 ### True Editing, Forms, Digital Signing & Permanent Redaction
 Edit text and reflow paragraphs directly on the page while preserving fonts and layout. Auto-detect and fill interactive **AcroForms**, annotate with vector markups and custom stamps, sign with `.pfx`/`.p12` Digital IDs (`pyHanko`), encrypt with AES-256, and apply **true permanent redaction** that strips underlying PDF content streams and verifies nothing redacted remains.
 
 ### Standalone Android App & Multi-PC Wi-Fi Companion
 - **Hybrid Neural Scanner:** On-device **Google ML Kit Document Scanner** (AI edge detection, Auto-Snap, shadow & finger removal) with automatic zero-GMS **CameraX fallback** and a 2.5× corner magnifier.
-- **100% Offline Mobile Studio:** Material 3 Bookshelf & Reader (Light / Sepia / Night / AMOLED, Auto-Crop, Full-Text Search, nested TOC), offline AcroForm filling & saved signatures, on-device ML Kit OCR, permanent redaction, watermarks, page organizer, compress/protect/merge/split, and Read Out Loud.
+- **100% Offline Mobile Studio:** Material 3 Bookshelf & Reader (Light / Sepia / Night / AMOLED, Auto-Crop, native Android **PrintManager** printing, Full-Text Search, nested TOC), offline AcroForm filling & saved signatures, on-device ML Kit OCR, permanent redaction, watermarks, page organizer, compress/protect/merge/split, and Read Out Loud.
 - **QR Multi-PC Sync:** Scan your Desktop's QR code in-app (or auto-discover on Wi-Fi) to pair **unlimited computers**, switch active PCs in one tap, sync reading progress two-way, pull open tabs or Bookshelf books offline, and auto-beam phone scans straight into a live Desktop tab.
 
 ### Offline OCR, Manga & Book Translation, Local AI & Neural Audio
