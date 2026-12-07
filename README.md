@@ -6,21 +6,22 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v3.1.0`)
+## Latest Release (`v3.1.1`)
 
 Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-3.1.0-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-windows-standalone.zip) | [`ZPDF-3.1.0-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-3.1.0-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-macos.dmg) | [`ZPDF-3.1.0-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_3.1.0_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/zpdf_3.1.0_amd64.deb) | [`ZPDF-3.1.0-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.0_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-3.1.0-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.0/ZPDF-3.1.0-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-3.1.1-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-windows-standalone.zip) | [`ZPDF-3.1.1-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-3.1.1-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-macos.dmg) | [`ZPDF-3.1.1-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_3.1.1_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/zpdf_3.1.1_amd64.deb) | [`ZPDF-3.1.1-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.1_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-3.1.1-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
 ## Highlights
 
+- **v3.1.1 — File Conversion Hardening, Fidelity & Optimization**: Full Expat XXE rejection, stricter HTML-to-PDF SSRF/CSP/XSS guards, zip-bomb/symlink protection, atomic conversion writes, unitless TIFF DPI & PDF 1.7 page-limit fixes, Pillow 13 JPEG passthrough & 16-bit grayscale scaling, O(N log N) layout/table speedups, parallel PDF-to-image export, plus server/CLI/UI parity fixes.
 - **v3.1.0 — E-Book Studio & Measurement Polish**: Unified offline E-Book Studio (`EPUB`/`FB2`/`.fb2.zip`/DRM-free `MOBI`/`AZW3`), Reflowable Reading View (`Aa`), Bookshelf 3.0 with spine-order FTS5 search, Read-Aloud TTS voice fix & Sleep Timer, bidirectional `pdf-to-epub` / `epub-to-pdf`, upgraded Android EPUB & XXE-safe FB2 reader, plus Measurement, Vector CAD snapping, Markup & DXF polish.
 
 ### Universal 30+ Format Reader & Visual Bookshelf
