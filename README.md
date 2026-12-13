@@ -6,22 +6,24 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v3.1.1`)
+## Latest Release (`v3.1.3`)
 
-Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum.
+Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum and `.sig` Ed25519 signature.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-3.1.1-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-windows-standalone.zip) | [`ZPDF-3.1.1-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-3.1.1-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-macos.dmg) | [`ZPDF-3.1.1-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_3.1.1_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/zpdf_3.1.1_amd64.deb) | [`ZPDF-3.1.1-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.1_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-3.1.1-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.1/ZPDF-3.1.1-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-3.1.3-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-windows-standalone.zip) | [`ZPDF-3.1.3-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-3.1.3-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-macos.dmg) | [`ZPDF-3.1.3-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_3.1.3_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/zpdf_3.1.3_amd64.deb) | [`ZPDF-3.1.3-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.3_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-3.1.3-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.3/ZPDF-3.1.3-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
 ## Highlights
 
-- **v3.1.1 — File Conversion Hardening, Fidelity & Optimization**: Full Expat XXE rejection, stricter HTML-to-PDF SSRF/CSP/XSS guards, zip-bomb/symlink protection, atomic conversion writes, unitless TIFF DPI & PDF 1.7 page-limit fixes, Pillow 13 JPEG passthrough & 16-bit grayscale scaling, O(N log N) layout/table speedups, parallel PDF-to-image export, plus server/CLI/UI parity fixes.
+- **v3.1.3 — WebView2 GPU RAM Reduction & Resilient Update Fetching**: Slashed idle reader & WebView2 GPU memory via software-rasterized PDF.js canvases, bounded pixel/bitmap budgets, idle/visibility buffer trimming, thumbnail eviction, and Windows WebView2 GPU limits; hardened Desktop and Android updaters with `truststore`/`certifi` TLS fallbacks, Windows WinHTTP PAC proxy probing, zero-API GitHub Releases web fallback, ETag `304` caching, chunked downloads, and full signed macOS/Windows/Linux/Android release assets.
+- **v3.1.2 — Security Hardening, Ed25519 Signed Releases & Engineering Governance**: Embedded production Ed25519 release verification across Desktop and Android updaters, verified update rollback and recovery, hardened adversarial PDF/conversion/LAN boundaries, modularized engines & route tables, and enforced Ruff, Mypy, AXTree a11y, cross-platform build checks, and benchmark gates.
+- **v3.1.1 — File Conversion Security Hardening, Fidelity & Optimization**: Full Expat XXE rejection, stricter HTML-to-PDF SSRF/CSP/XSS guards, zip-bomb/symlink protection, atomic conversion writes, unitless TIFF DPI & PDF 1.7 page-limit fixes, Pillow 13 JPEG passthrough & 16-bit grayscale scaling, O(N log N) layout/table speedups, parallel PDF-to-image export, plus server/CLI/UI parity fixes.
 - **v3.1.0 — E-Book Studio & Measurement Polish**: Unified offline E-Book Studio (`EPUB`/`FB2`/`.fb2.zip`/DRM-free `MOBI`/`AZW3`), Reflowable Reading View (`Aa`), Bookshelf 3.0 with spine-order FTS5 search, Read-Aloud TTS voice fix & Sleep Timer, bidirectional `pdf-to-epub` / `epub-to-pdf`, upgraded Android EPUB & XXE-safe FB2 reader, plus Measurement, Vector CAD snapping, Markup & DXF polish.
 
 ### Universal 30+ Format Reader & Visual Bookshelf
@@ -50,12 +52,12 @@ Pure-Python PDF/X-1a & PDF/X-4 CMYK preflight, C/M/Y/K plate separation, TAC ink
 
 - **Zero Telemetry & Local-First:** Your files never leave your device unless you explicitly opt in to local Wi-Fi Companion mode (`--lan`) or configure your own external LLM endpoint.
 - **Audited Security Boundaries:** Loopback-only privilege separation on Desktop admin routes in LAN mode, strict `Host` + port binding, rate-limited private-LAN UDP discovery, strict CSP + `X-Frame-Options: DENY` on local WebViews, origin-pinned Android WebViews, and private-LAN-only QR pairing with explicit confirmation dialogs.
-- **Cryptographically Verified Updates:** Both Desktop and Android updaters enforce HTTPS + a strict GitHub host allowlist on all redirects and verify SHA-256 checksums before installing.
+- **Cryptographically Verified Updates:** Both Desktop and Android updaters enforce HTTPS + a strict GitHub host allowlist on all redirects and verify Ed25519 release signatures and SHA-256 checksums before installing.
 
 ## Updating
 
-- **Desktop (Windows, macOS, Linux):** Open **Settings → Updates** (or click **Update** on the rail) for automatic SHA-256-verified updates.
-- **Android:** Open **Settings → Check for Updates** (or tap the **Update Available** banner) to download, SHA-256-verify, and install the latest APK in-app.
+- **Desktop (Windows, macOS, Linux):** Open **Settings → Updates** (or click **Update** on the rail) for automatic Ed25519-signed, SHA-256-verified updates.
+- **Android:** Open **Settings → Check for Updates** (or tap the **Update Available** banner) to download, Ed25519 + SHA-256 verify, and install the latest APK in-app.
 
 ## Source & Licence
 
