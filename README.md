@@ -6,21 +6,22 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v3.1.4`)
+## Latest Release (`v3.1.5`)
 
 Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum and `.sig` Ed25519 signature.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-3.1.4-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-windows-standalone.zip) | [`ZPDF-3.1.4-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-3.1.4-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-macos.dmg) | [`ZPDF-3.1.4-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_3.1.4_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/zpdf_3.1.4_amd64.deb) | [`ZPDF-3.1.4-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.4_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-3.1.4-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.4/ZPDF-3.1.4-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-3.1.5-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-windows-standalone.zip) | [`ZPDF-3.1.5-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-3.1.5-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-macos.dmg) | [`ZPDF-3.1.5-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_3.1.5_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/zpdf_3.1.5_amd64.deb) | [`ZPDF-3.1.5-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.1.5_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-3.1.5-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.1.5/ZPDF-3.1.5-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
 ## Highlights
 
+- **v3.1.5 — Blank-Page Rendering Hotfix**: Set `maxImageSize: -1` so PDF.js never drops high-DPI scanned pages or camera photos as blank pages (while `canvasMaxAreaInBytes` safely downscales them via `ImageResizer`), fixed hidden/minimized Reader recovery (`ResizeObserver` cache reset, deferred zero-width `pagesinit` fit-scaling, and `reader.show()` `pdfViewer.update()`), and guarded `trimPdfViewerMemory()` against clearing pages when visible page IDs are unknown.
 - **v3.1.4 — Native Vector & C++ PDFium Print Engine, High-DPI & Fit-to-Page**: Added localhost-only OS native vector printing (Win32 GDI + C++ PDFium `FPDF_RenderPage` with `ResetDCW` orientation switching and optional `PrintDlgW` dialog on Windows; CUPS `lp` vector spooling on macOS/Linux) with Copies/Duplex/Color controls, raised Browser Print default resolution from 150 to 300 DPI (up to 600 DPI lossless PNG), fixed Fit-to-Page/Shrink/Actual CSS percentage page boxes and mixed portrait/landscape `@page` sizing, and upgraded Android `PdfPrintDocumentAdapter` with PDFBox lossless partial-range subsetting, `RENDER_MODE_FOR_PRINT` (300–600 DPI), and margin-aware fit layout.
 - **v3.1.3 — WebView2 GPU RAM Reduction & Resilient Update Fetching**: Slashed idle reader & WebView2 GPU memory via software-rasterized PDF.js canvases, bounded pixel/bitmap budgets, idle/visibility buffer trimming, thumbnail eviction, and Windows WebView2 GPU limits; hardened Desktop and Android updaters with `truststore`/`certifi` TLS fallbacks, Windows WinHTTP PAC proxy probing, zero-API GitHub Releases web fallback, ETag `304` caching, chunked downloads, and full signed macOS/Windows/Linux/Android release assets.
 - **v3.1.2 — Security Hardening, Ed25519 Signed Releases & Engineering Governance**: Embedded production Ed25519 release verification across Desktop and Android updaters, verified update rollback and recovery, hardened adversarial PDF/conversion/LAN boundaries, modularized engines & route tables, and enforced Ruff, Mypy, AXTree a11y, cross-platform build checks, and benchmark gates.
