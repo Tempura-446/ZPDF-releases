@@ -6,21 +6,22 @@ Official installers and builds for ZPDF — read, edit, fill & sign, permanently
 
 ---
 
-## Latest Release (`v3.3.1`)
+## Latest Release (`v3.3.2`)
 
 Download from the [**Latest Release**](https://github.com/Tempura-446/ZPDF-releases/releases/latest) page. Every file ships with a matching `.sha256` checksum and `.sig` Ed25519 signature.
 
 | Platform | Recommended Download | Alternative / Portable | Install Notes |
 | --- | --- | --- | --- |
-| **Windows (x64)** | [`ZPDF-3.3.1-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-windows-standalone.zip) | [`ZPDF-3.3.1-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
-| **macOS** | [`ZPDF-3.3.1-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-macos.dmg) | [`ZPDF-3.3.1-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
-| **Linux (x86_64)** | [`zpdf_3.3.1_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/zpdf_3.3.1_amd64.deb) | [`ZPDF-3.3.1-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.3.1_amd64.deb` · Portable: unzip and run `./ZPDF`. |
-| **Android (8.0+)** | [`ZPDF-3.3.1-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.1/ZPDF-3.3.1-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
+| **Windows (x64)** | [`ZPDF-3.3.2-windows-standalone.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-windows-standalone.zip) | [`ZPDF-3.3.2-windows.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-windows.zip) *(source installer)* | Unzip and run `ZPDF.exe` (no Python needed), or run `Install ZPDF.cmd` for Start Menu and File Explorer right-click integration. |
+| **macOS** | [`ZPDF-3.3.2-macos.dmg`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-macos.dmg) | [`ZPDF-3.3.2-macos.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-macos.zip) | Drag **ZPDF.app** to Applications. Since builds are unsigned, run `xattr -cr /Applications/ZPDF.app` if Gatekeeper warns on first launch. |
+| **Linux (x86_64)** | [`zpdf_3.3.2_amd64.deb`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/zpdf_3.3.2_amd64.deb) | [`ZPDF-3.3.2-linux.zip`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-linux.zip) *(portable)* | Debian/Ubuntu: `sudo apt install ./zpdf_3.3.2_amd64.deb` · Portable: unzip and run `./ZPDF`. |
+| **Android (8.0+)** | [`ZPDF-3.3.2-android.apk`](https://github.com/Tempura-446/ZPDF-releases/releases/download/v3.3.2/ZPDF-3.3.2-android.apk) | — | R8-optimized direct APK. Works 100% standalone offline (with native `PrintManager`) and pairs with ZPDF Desktop over local Wi-Fi. |
 
 ---
 
 ## Highlights
 
+- **v3.3.2 — Make Fillable Deep Performance Optimization**: Pipelined multi-core Make Fillable (`_extract_page` + thread-safe `_analyze_page` via `ThreadPoolExecutor`), O(log k) pre-sorted `_cells()` and early-filtered `_segments()` (**3.4× faster** on scanned forms: `89.3 ms/page`), reused `ctypes` buffers in `_chars()`, inlined `_words()`, O(log N) `_WordIndex` band lookups (`28.7 ms/page` on dense 400-field digital forms), single PDF parse, and pristine file-ID fast path on `/api/form/fillable`.
 - **v3.3.1 — Faster, More Accurate Make Fillable & Auto-Fit Overflow Text**: Added a C++ PDFium vector fast path (`12.5x` faster field detection on digital PDFs) plus SIMD NumPy acceleration for scans, merged comb/character boxes (ZIP/SSN/Date) into single text fields, added below-line caption naming and thin filled-bar/hairline detection, and wired live + saved auto-fit font sizing so long text never disappears outside a form box.
 - **v3.3.0 — Faster OCR & Fast Quality Mode**: Table pages read ~7x faster by recognizing one-line cells directly on ink-trimmed crops, vectorized ruled-table search, and added the new *Fast* OCR quality mode (~1.7x faster per page, 20x faster on table pages).
 - **v3.2.0–v3.2.1 — Android Toolchain Refresh, Built-In PP-OCRv6 Standard OCR & Table Word-Spacing Fix**: Upgraded Android to AGP 9.5.3 / Kotlin 2.5 / `compileSdk` 36 / ML Kit 16.0.0 stable, enabled RapidOCR's built-in PP-OCRv6 Small as Standard OCR, and kept OCR'd table words whole when converting to Word/Excel.
